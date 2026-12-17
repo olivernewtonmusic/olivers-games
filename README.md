@@ -25,4 +25,4 @@ Seraph's own credits still apply:
 
 ## Hosting
 
-GitHub Pages serves the site from the `main` branch. Every link starts with `/`, so the site must sit at the root of a domain or subdomain (set in `CNAME`), not under a path.
+GitHub Pages serves the site from the `main` branch. Every link starts with `/`, so the site must sit at the root of a domain or subdomain. It is served at games.olivernewton.uk (set in `CNAME`), not under a path.
