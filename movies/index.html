@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        // ==================================================================
+        //  MOVIE SETTINGS: change these two lines
+        // ==================================================================
+
+        // The website the movie page shows. Put its full address between the
+        // quotes, for example "https://www.youtube.com".
+        // Netflix won't play here: it blocks proxies, and its videos are
+        // copy-protected so they can't be streamed through one.
+        const MOVIE_SITE = "";
+
+        // The Wisp proxy server that fetches the site for you. This is the free
+        // public server run by Mercury Workshop, who make Scramjet. Swap in
+        // your own server's address here if you ever run one.
+        const PROXY_SERVER = "wss://wisp.mercurywork.shop/";
+
+        // ==================================================================
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="shortcut icon" href="/images/ico.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/storage/css/themes.css">
+    <title>Movies | Oliver's Games</title>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 48px;
+            padding: 0 12px;
+            flex-shrink: 0;
+            border-bottom: 2px solid var(--border-color2);
+            background-color: var(--background-color);
+        }
+
+        .bar a,
+        .bar button {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 14px;
+            border: 2px solid var(--border-color2);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-color);
+            font: inherit;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.1s ease-in-out;
+        }
+
+        .bar a:hover,
+        .bar button:hover {
+            background-color: var(--hover-color);
+        }
+
+        .bar button:disabled {
+            opacity: 0.4;
+            cursor: default;
+            background: transparent;
+        }
+
+        .bar a:focus-visible,
+        .bar button:focus-visible {
+            outline: 2px solid var(--text-color);
+            outline-offset: 2px;
+        }
+
+        .site {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            opacity: 0.7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        main {
+            position: relative;
+            flex: 1;
+        }
+
+        #frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #fff;
+            visibility: hidden;
+        }
+
+        #frame.shown {
+            visibility: visible;
+        }
+
+        #status {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 24px;
+            text-align: center;
+            background-image: var(--background-image);
+            background-size: cover;
+        }
+
+        #status[hidden] {
+            display: none;
+        }
+
+        #status h2 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        #status p {
+            max-width: 520px;
+            margin: 0;
+            font-size: 17px;
+            line-height: 1.5;
+            opacity: 0.85;
+        }
+
+        #status code {
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .spinner {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 10px;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            border-top-color: var(--border-color2);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        .spinner[hidden] {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner { animation-duration: 3s; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="bar">
+        <a href="/">← back</a>
+        <span class="site" id="site"></span>
+        <button type="button" id="reload" disabled>reload</button>
+        <button type="button" id="fullscreen" disabled>fullscreen</button>
+    </nav>
+
+    <main>
+        <iframe id="frame" title="movies"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
+            allowfullscreen></iframe>
+
+        <div id="status" role="status" aria-live="polite">
+            <div class="spinner" id="spinner"></div>
+            <h2 id="status-title">starting the movie proxy…</h2>
+            <p id="status-detail"></p>
+        </div>
+    </main>
+
+    <script src="/movies/lib/scramjet.js"></script>
+    <script src="/movies/lib/controller.api.js"></script>
+    <script>
+        const frameEl = document.getElementById("frame");
+        const statusEl = document.getElementById("status");
+        const reloadButton = document.getElementById("reload");
+        const fullscreenButton = document.getElementById("fullscreen");
+
+        function showStatus(title, detail, busy) {
+            document.getElementById("status-title").textContent = title;
+            document.getElementById("status-detail").innerHTML = detail || "";
+            document.getElementById("spinner").hidden = !busy;
+            statusEl.hidden = false;
+        }
+
+        function wait(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        function controlledByProxyWorker() {
+            const worker = navigator.serviceWorker.controller;
+            return !!worker && new URL(worker.scriptURL).pathname === "/movies/sw.js";
+        }
+
+        function whenActive(registration) {
+            if (registration.active) return Promise.resolve(registration.active);
+            const worker = registration.installing || registration.waiting;
+            return new Promise((resolve, reject) => {
+                worker.addEventListener("statechange", () => {
+                    if (worker.state === "activated") resolve(worker);
+                    if (worker.state === "redundant") reject(new Error("the proxy's service worker failed to start"));
+                });
+            });
+        }
+
+        // Opens a test connection so a dead proxy server shows a clear message
+        // instead of a blank frame.
+        function checkProxyServer(url) {
+            return new Promise((resolve) => {
+                let socket;
+                try {
+                    socket = new WebSocket(url);
+                } catch (e) {
+                    resolve(false);
+                    return;
+                }
+                const timer = setTimeout(() => { socket.close(); resolve(false); }, 8000);
+                socket.onopen = () => { clearTimeout(timer); socket.close(); resolve(true); };
+                socket.onerror = () => { clearTimeout(timer); resolve(false); };
+            });
+        }
+
+        async function start() {
+            let site = MOVIE_SITE.trim();
+            if (!site) {
+                showStatus(
+                    "no movie site set yet",
+                    "Open <code>movies/index.html</code> and put a website address in <code>MOVIE_SITE</code> at the top of the file.",
+                    false
+                );
+                return;
+            }
+            if (!/^https?:\/\//i.test(site)) site = "https://" + site;
+            document.getElementById("site").textContent = new URL(site).hostname.replace(/^www\./, "");
+
+            if (!("serviceWorker" in navigator)) {
+                showStatus("this browser can't run the movie proxy", "It needs service workers, which this browser has turned off. Private browsing in Firefox does this.", false);
+                return;
+            }
+
+            const serverCheck = checkProxyServer(PROXY_SERVER);
+
+            const registration = await navigator.serviceWorker.register("/movies/sw.js", { scope: "/movies/" });
+            await whenActive(registration);
+
+            // The proxy worker needs to control this page. On a first visit it
+            // takes over within a moment; if it doesn't, reload once.
+            if (!controlledByProxyWorker()) {
+                await Promise.race([
+                    new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })),
+                    wait(3000),
+                ]);
+            }
+            if (!controlledByProxyWorker() && !sessionStorage.getItem("movies-reloaded")) {
+                sessionStorage.setItem("movies-reloaded", "1");
+                location.reload();
+                return;
+            }
+            sessionStorage.removeItem("movies-reloaded");
+
+            if (!(await serverCheck)) {
+                showStatus(
+                    "can't reach the proxy server",
+                    "The proxy server at <code>" + PROXY_SERVER.replace(/[<>&"]/g, "") + "</code> isn't answering. It may be down for a bit, or this network may block it. Try again later, or change <code>PROXY_SERVER</code> in <code>movies/index.html</code>.",
+                    false
+                );
+                return;
+            }
+
+            const { default: LibcurlClient } = await import("/movies/lib/libcurl-transport.js");
+
+            const controller = new $scramjetController.Controller({
+                serviceworker: navigator.serviceWorker.controller || registration.active,
+                transport: new LibcurlClient({ wisp: PROXY_SERVER }),
+                config: {
+                    prefix: "/movies/~/",
+                    scramjetPath: "/movies/lib/scramjet.js",
+                    injectPath: "/movies/lib/controller.inject.js",
+                    wasmPath: "/movies/lib/scramjet.wasm",
+                },
+            });
+            await controller.wait();
+
+            const frame = controller.createFrame(frameEl);
+
+            frameEl.addEventListener("load", () => {
+                statusEl.hidden = true;
+                frameEl.classList.add("shown");
+            });
+
+            reloadButton.disabled = false;
+            fullscreenButton.disabled = false;
+            reloadButton.addEventListener("click", () => frame.reload());
+            fullscreenButton.addEventListener("click", () => {
+                if (frameEl.requestFullscreen) frameEl.requestFullscreen();
+            });
+
+            showStatus("loading " + document.getElementById("site").textContent + "…", "", true);
+            frame.go(site);
+
+            setTimeout(() => {
+                if (!frameEl.classList.contains("shown")) {
+                    document.getElementById("status-detail").textContent =
+                        "Still going. The free proxy server can be slow when lots of people are using it.";
+                }
+            }, 20000);
+        }
+
+        start().catch((error) => {
+            console.error(error);
+            showStatus("the movie proxy hit a problem", String(error && error.message ? error.message : error).replace(/[<>&]/g, ""), false);
+        });
+    </script>
+
+    <script src="/storage/js/cloak.js"></script>
+    <script src="/storage/js/theme.js"></script>
+</body>
+</html>

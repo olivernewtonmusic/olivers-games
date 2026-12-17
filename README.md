@@ -12,6 +12,17 @@ Seraph's own credits still apply:
 - Game assets come from [3kh0](https://github.com/3kh0/3kh0-Assets), [selenite](https://github.com/selenite-cc/selenite) and [nate-games](https://github.com/nate-games/nate-games.xyz).
 - Theme backgrounds are by lifesaskit (azure, cosmic, ethereal, ghostly, metro, retro).
 
+## Games or movies
+
+The front page (`index.html`) asks "games or movies?". **Games** goes to the games home page, `home.html`. **Movies** goes to `/movies/`, which shows one website through a web proxy.
+
+To change the movie site, edit the settings at the top of `movies/index.html`:
+
+- `MOVIE_SITE` is the website it shows, for example `"https://www.youtube.com"`. Leave it empty and the page says no site is set yet.
+- `PROXY_SERVER` is the Wisp server that fetches the site. It's Mercury Workshop's free public server, `wss://wisp.mercurywork.shop/`.
+
+GitHub Pages only serves files, so the proxy runs in the visitor's browser with [Scramjet](https://github.com/MercuryWorkshop/scramjet), and the Wisp server does the fetching. Netflix won't play through it: Netflix blocks proxies, and its videos are copy-protected. The proxy's own service worker covers only `/movies/`, so the offline worker still handles the rest of the site. The proxy files are in `movies/lib/` (AGPL v3; see the README there).
+
 ## How this copy differs from seraph
 
 - **Rebranded:** the name, the gamepad icon, and a default theme in Oliver's colours.

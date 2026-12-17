@@ -1,0 +1,141 @@
+<html lang="en">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="/images/ico.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/storage/css/index.css">
+        <title>Home | Oliver's Games</title>
+
+        <meta name="description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+        <meta property="og:site_name" content="Oliver's Games">
+        <meta property="og:title" content="Oliver's Games">
+        <meta property="og:type" content="website">
+        <meta property="og:description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+  </head>
+  <body>
+
+      <div class="content-side">
+          <h1 class="typewriter"><span id="cursor"></span></h1>
+          <h2>free games · apps · themes</h2>
+          <br>
+
+          <div class="button-container">
+              <div class="gamesbutton" onclick="window.location='games/index.html';">
+                  <img src="images/other/controller.png">
+                  <div class="button-text">
+                      <p>games</p>
+                  </div>
+              </div>
+          
+              <div class="gamesbutton" onclick="window.location='apps/index.html';">
+                  <a href="apps/index.html"><img src="images/other/apps.png"></a>
+                  <div class="button-text">
+                      <p>apps</p>
+                  </div>
+              </div>
+
+              <div class="gamesbutton" onclick="window.location='settings.html';">
+                <a href="settings.html"><img src="images/other/settings.png"></a>
+                <div class="button-text">
+                    <p>settings</p>
+                </div>
+            </div>
+          </div>
+          
+
+          <br>
+
+          <p class="linkp"><a href="/movies/">movies</a> • <a href="/mobile/">mobile</a> • <a href="host.html">rehost</a> • <a id="openBlankLink">open blank</a></p>
+          <p class="linkp"><a href="updatelog.html">update log</a> • <a href="https://github.com/olivernewtonmusic/olivers-games" target="_blank">source code</a> </p>
+          
+          <br>
+          <a href="https://github.com/a456pur/seraph" target="_blank" style="text-decoration: none;">Oliver's Games · built on seraph by @a456pur</a>
+        
+      </div>
+
+      <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/offline-worker.js').then(function(registration) {
+                    console.log('service worker initalised! scope:', registration.scope);
+        
+                    navigator.serviceWorker.addEventListener('message', function(event) {
+                        if (event.data === 'cached') {
+                            document.getElementById('cache-status').style.display = 'block';
+                        }
+                    });
+                }, function(error) {
+                    console.log('ack, error with serviceworker! ', error);
+                });
+            });
+        }
+
+      </script>
+      <script>
+        const text = "oliver's games";
+        const typingDelay = 140; 
+        const initialDelay = 100; 
+        const cursor = document.getElementById("cursor");
+        const h1 = document.querySelector(".typewriter");
+
+        function type() {
+            setTimeout(() => {
+                for (let i = 0; i < text.length; i++) {
+                setTimeout(() => {
+                    h1.textContent += text[i];
+                    if (i === text.length - 1) {
+                    cursor.style.display = "none"; 
+                    }
+                }, i * typingDelay);
+                }
+            }, initialDelay);
+        }
+
+        type();
+      </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var openBlankLink = document.getElementById('openBlankLink');
+        
+            openBlankLink.addEventListener('click', function(event) {
+                event.preventDefault();
+        
+                var newTab = window.open('about:blank', '_blank');
+        
+                if (newTab) {
+                    var newTabBody = newTab.document.body;
+                    newTabBody.style.padding = '0';
+                    newTabBody.style.margin = '0';
+                    newTabBody.style.border = 'hidden';
+        
+                    var iframe = document.createElement('iframe');
+                    iframe.src = window.location.href;
+                    iframe.style.width = '100%';
+                    iframe.style.height = '100%';
+                    iframe.style.border = 'hidden';
+
+                    iframe.onload = function() {
+                        var links = iframe.contentDocument.querySelectorAll('a[target="_blank"]');
+                        links.forEach(function(link) {
+                            link.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                iframe.contentWindow.location.href = link.href;
+                            });
+                        });
+                    };
+        
+                    newTab.document.body.appendChild(iframe);
+                } else {
+                    alert("couldn't manage to open a new tab :(");
+                }
+            });
+        });
+        </script>    
+
+      <script src="storage/js/cloak.js"></script>
+      <script src="storage/js/theme.js"></script>
+      <script src="storage/js/cookie.js"></script>
+  </body>
+</html>
