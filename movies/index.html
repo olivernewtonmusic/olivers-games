@@ -260,6 +260,15 @@
             if (!/^https?:\/\//i.test(site)) site = "https://" + site;
             document.getElementById("site").textContent = new URL(site).hostname.replace(/^www\./, "");
 
+            if (!window.isSecureContext) {
+                showStatus(
+                    "the movie page needs https",
+                    "Browsers only run the proxy on secure pages. Open this page with <code>https://</code> at the start of the address.",
+                    false
+                );
+                return;
+            }
+
             if (!("serviceWorker" in navigator)) {
                 showStatus("this browser can't run the movie proxy", "It needs service workers, which this browser has turned off. Private browsing in Firefox does this.", false);
                 return;
