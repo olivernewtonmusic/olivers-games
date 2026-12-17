@@ -1,0 +1,54 @@
+<html lang="en">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="images/ico.ico" type="image/x-icon">
+        <link rel="stylesheet" href="storage/css/rehost.css">
+        <title>Hosting | Oliver's Games</title>
+
+        <meta name="description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+        <meta property="og:site_name" content="Oliver's Games">
+        <meta property="og:title" content="Oliver's Games">
+        <meta property="og:type" content="website">
+        <meta property="og:description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+
+        <script>
+          if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+              navigator.serviceWorker.register('/offline-worker.js').then(function(registration) {
+                  console.log('service worker initalised! scope:', registration.scope);
+      
+                  navigator.serviceWorker.addEventListener('message', function(event) {
+                      if (event.data === 'cached') {
+                          document.getElementById('cache-status').style.display = 'block';
+                      }
+                  });
+              }, function(error) {
+                  console.log('ack, error with serviceworker! ', error);
+              });
+          });
+      }
+      </script>
+        
+  </head>
+  <body>
+
+      <div class="content-side">
+          <h1>host</h1>
+          <a href="index.html">go to homepage</a>
+          <p> want your own copy? Oliver's Games is open source, so you can fork it on github and host it for free with github pages or vercel. it needs its own domain or subdomain, because every link starts from the root of the site. saving progress works in every game.</p>
+          <p> to deploy github pages, you can follow the step-by-step youtube tutorial below. if you encounter errors accessing either the youtube video or github at school, consider watching the process either at home or on a different device. </p>
+          <br>
+          <a class="button" target="__blank" href="https://www.youtube.com/watch?v=clgOL7Frdcc">vercel tutorial</a>
+          <br>
+          <a class="button" target="__blank" href="https://github.com/olivernewtonmusic/olivers-games">github repo</a>
+
+          <p> // Oliver's Games · built on <a href="https://github.com/a456pur/seraph" target="_blank">seraph by @a456pur</a> \\ </p>
+      </div>
+      
+      <script src="storage/js/cloak.js"></script>
+      <script src="storage/js/theme.js"></script>
+      <script src="storage/js/cookie.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1942 @@
+<html lang="en">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="../images/ico.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/storage/css/games.css">
+        <title>Games | Oliver's Games</title>
+
+        <meta name="description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+        <meta property="og:site_name" content="Oliver's Games">
+        <meta property="og:title" content="Oliver's Games">
+        <meta property="og:type" content="website">
+        <meta property="og:description" content="Oliver's Games: free browser games and handy apps, with themes and offline play.">
+        
+        <style>
+            .pinned-container {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .pin-button {
+                position: absolute;
+                top: 5px;
+                right: 5px; 
+                z-index: 2; 
+            }
+        </style>
+
+        <script>
+            if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/offline-worker.js').then(function(registration) {
+                    console.log('service worker initalised! scope:', registration.scope);
+        
+                    navigator.serviceWorker.addEventListener('message', function(event) {
+                        if (event.data === 'cached') {
+                            document.getElementById('cache-status').style.display = 'block';
+                        }
+                    });
+                }, function(error) {
+                    console.log('ack, error with serviceworker! ', error);
+                });
+            });
+        }
+        </script>
+  </head>
+  <body>
+    
+        <h1 class="typewriter"><span id="cursor"></span></h1>
+
+        <input type="text" id="search" placeholder="⌕ search" autocomplete="off">
+        <select id="genreDropdown" style="margin-top: 5px; margin-left: 5px;">
+            <option value="all">all</option>
+            <option value="adventure">adventure</option>
+            <option value="arcade">arcade</option>
+            <option value="mobile">mobile friendly</option>
+            <option value="platformer">platformer</option>
+            <option value="puzzle">puzzle</option>
+            <option value="simulation">simulation</option>
+        </select>
+        
+        <p class="linkp"><a href="../index.html">homepage</a> •  <a href="https://github.com/olivernewtonmusic/olivers-games" target="_blank">github</a> •  <a id="openBlankLink">open blank</a></p>
+        
+        <br>
+        <h2 class="pinned-header">starred games</h2>
+        <div class="pinned-container">
+
+        </div>
+
+        <h2 class="allgames-header"></h2>
+        <div class="button-container">
+            <a target="_blank" href="slope/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/slope.jpg');" data-genre="platformer">
+                    <h2>slope</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>           
+
+            
+            <a target="_blank" href="flappy/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/flappybird.jpg');" data-genre="mobile">
+                    <h2>flappy bird</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+        
+            <a target="_blank" href="papaspizzaria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papaspizzeria.jpg');" data-genre="simulation">
+                    <h2>papa's pizzaria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="papasburgeria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papasburgeria.jpg');" data-genre="simulation">
+                    <h2>papa's burgeria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="run3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/run3.jpg');" data-genre="platformer">
+                    <h2>run 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bitlife/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bitlife.jpg');" data-genre="simulator">
+                    <h2>bitlife</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="crossy/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/crossyroad.jpg');" data-genre="mobile">
+                    <h2>crossy road</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            <a target="_blank" href="cookieclicker/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/cookieclick.jpg');" data-genre="arcade"> 
+                    <h2>cookie clicker</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            <a target="_blank" href="ducklife4/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ducklife4.jpg');" data-genre="simulation">
+                    <h2>duck life 4</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="dinogame/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chromedino.jpg');" data-genre="arcade">
+                    <h2>chrome dino game</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="jetpackjoyride/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/jetpackjoyride.jpg');" data-genre="arcade">
+                    <h2>jetpack joyride</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            
+            <a target="_blank" href="doodlejump/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/doodlejump.jpg');" data-genre="platformer">
+                    <h2>doodle jump</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>            
+
+            <a target="_blank" href="2048/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/2048.jpg');" data-genre="puzzle"> 
+                    <h2>2048</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="tetris/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/tetris.jpg');" data-genre="tetris">
+                    <h2>tetris</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="fancypantsadventure/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/fancypantsadventure.jpg');" data-genre="platformer">
+                    <h2>fancy pants adventure</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="happywheels/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/happywheels.jpg');" data-genre="arcade">
+                    <h2>happy wheels</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="papashotdoggeria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papashotdoggeria.jpg');" data-genre="simulation">
+                    <h2>papa's hotdoggeria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="paperio2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/paperio2.jpg');" data-genre="arcade">
+                    <h2>paperio2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            <a target="_blank" href="thebindingofisaac/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/thebindingofisaac.jpg');" data-genre="adventure">
+                    <h2>the binding of isaac</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            <a target="_blank" href="tunnelrush/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/tunnelrush.jpg');" data-genre="arcade">
+                    <h2>tunnel rush</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>            
+
+            <a target="_blank" href="themehotel/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/themehotel.jpg');" data-genre="simulation">
+                    <h2>theme hotel</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="escapingtheprison/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/escapingtheprison.jpg');" data-genre="adventure">
+                    <h2>escaping the prison</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="stealingthediamond/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stealingthediamond.jpg');" data-genre="adventure">
+                    <h2>stealing the diamond</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            
+            <a target="_blank" href="theimpossiblequiz/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/theimpossiblequiz.jpg');" data-genre="arcade">
+                    <h2>the impossible quiz</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="solitaire/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/solitaire.jpg');" data-genre="puzzle">
+                    <h2>solitaire</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            
+            <a target="_blank" href="amongus/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/amongus.jpg');" data-genre="arcade">
+                    <h2>among us fangame</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>            
+
+            <a target="_blank" href="surf/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/surf.jpg');" data-genre="arcade">
+                    <h2>edge surf</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="motox3m/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/motox3m.jpeg');" data-genre="platformer">
+                    <h2>motox3m</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            
+            
+            
+            <a target="_blank" href="riddleschool/riddleschool1/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddleschool.jpg');" data-genre="puzzle"> 
+                    <h2>riddle school</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="riddleschool/riddleschool2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddleschool2.jpg');" data-genre="puzzle">
+                    <h2>riddle school 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="riddleschool/riddleschool3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddleschool3.jpg');" data-genre="puzzle">
+                    <h2>riddle school 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="riddleschool/riddleschool4/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddleschool4.jpg');" data-genre="puzzle">
+                    <h2>riddle school 4</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>            
+
+            <a target="_blank" href="riddleschool/riddleschool5/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddleschool5.jpg');" data-genre="puzzle">
+                    <h2>riddle school 5</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="riddleschool/riddletransfer/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddletransfer.jpg');" data-genre="puzzle">
+                    <h2>riddle transfer</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="riddleschool/riddletransfer2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/riddletransfer2.jpg');" data-genre="puzzle">
+                    <h2>riddle transfer 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="driftboss/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/driftboss.jpg');" data-genre="mobile">
+                    <h2>drift boss</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            <a target="_blank" href="pacman/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/pacman.jpg');" data-genre="arcade">
+                    <h2>pacman</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="papaspancakeria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papaspancakeria.jpg');" data-genre="simulation">
+                    <h2>papa's pancakeria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="rooftop/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/rooftopsnipers.jpg');" data-genre="arcade">
+                    <h2>rooftop snipers</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+
+            <a target="_blank" href="minesweeper/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/minesweeper.jpg');" data-genre="puzzle">
+                    <h2>minesweeper</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            
+            
+            
+            
+            
+            <a target="_blank" href="thereisnogame/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/thereisnogame.jpg');" data-genre="mobile">
+                    <h2>there is no game</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+            
+            <a target="_blank" href="worldshardestgame/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/worldshardestgame.jpg');" data-genre="puzzle">
+                    <h2>world's hardest game</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="dogeminer/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/dogeminer.jpg');" data-genre="simulator">
+                    <h2>doge miner</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="colorswitch/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/colorswitch.jpg');" data-genre="arcade">
+                    <h2>color switch</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="papasfreezeria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papasfreezeria.jpg');" data-genre="simulation">
+                    <h2>papa's freezeria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="btd/btd/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/btd.jpg');" data-genre="arcade">
+                    <h2>btd</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="btd/btd2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/btd2.jpg');" data-genre="arcade">
+                    <h2>btd 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="btd/btd3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/btd3.jpg');" data-genre="arcade">
+                    <h2>btd 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="btd/btd4/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/btd4.jpg');" data-genre="arcade">
+                    <h2>btd 4</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+            
+
+
+            <a target="_blank" href="supermeatboy/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/supermeatboy.jpg');" data-genre="platformer">
+                    <h2>super meat boy</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="stickmanhook/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stickmanhook.jpg');" data-genre="mobile">
+                    <h2>stickman hook</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="defendthetank/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/defendthetank.jpg');" data-genre="arcade">
+                    <h2>defend the tank</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="thisistheonlylevel/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/thisistheonlylevel.jpg');" data-genre="platformer">
+                    <h2>this is the only level</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="run/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/run.jpg');" data-genre="platformer">
+                    <h2>run</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="run2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/run2.jpg');" data-genre="platformer">
+                    <h2>run 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="battleships/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/battleships.jpg');" data-genre="arcade">
+                    <h2>battleships</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="breakingthebank/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/breakingthebank.jpg');" data-genre="adventure">
+                    <h2>breaking the bank</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="ducklife/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ducklife.jpg');" data-genre="simulation">
+                    <h2>duck life</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="ducklife2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ducklife2.jpg');" data-genre="simulation">
+                    <h2>duck life 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="ducklife3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ducklife3.jpg');" data-genre="simulation">
+                    <h2>duck life 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="linerider/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/linerider.jpg');" data-genre="platformer">
+                    <h2>line rider</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="raftwars2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/raftwars2.jpg');" data-genre="arcade">
+                    <h2>raft wars 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="spaceinvaders/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/spaceinvaders.jpg');" data-genre="arcade">
+                    <h2>space invaders</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+            <a target="_blank" href="gunmayhem/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/gunmayhem.jpg');" data-genre="arcade">
+                    <h2>gun mayhem</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="learntofly/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/learntofly.jpg');" data-genre="arcade">
+                    <h2>learn to fly</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="fireboywatergirl/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/fireboyandwatergirl.jpg');" data-genre="platformer">
+                    <h2>fireboy and watergirl</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chibiknight/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chibiknight.jpg');" data-genre="adventure">
+                    <h2>chibi knight</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="doodledefender/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/doodledefender.jpg');" data-genre="arcade">
+                    <h2>doodle defender</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="learntofly2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/learntofly2.jpg');" data-genre="adventure">
+                    <h2>learn to fly 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="papaswingeria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papassushiria.jpg');" data-genre="simulation">
+                    <h2>papa's wingeria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="raftwars/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/raftwars.jpg');" data-genre="arcade">
+                    <h2>raft wars</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="theimpossiblequiz2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/theimpossiblequiz2.jpg');" data-genre="puzzle">
+                    <h2>the impossible quiz 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="papasdonuteria/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papasdonuteria.jpg');" data-genre="simulation">
+                    <h2>papa's donuteria</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="fancypantsadventure2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/fancypantsadventure2.jpg');" data-genre="adventure">
+                    <h2>fancy pants adventure 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="tinyfishing/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/tinyfishing.jpg');" data-genre="arcade">
+                    <h2>tiny fishing</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bigredbutton/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bigredbutton.jpg');" data-genre="puzzle">
+                    <h2>big red button</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="achievementunlocked/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/achievementunlocked.jpg');" data-genre="puzzle">
+                    <h2>achievement unlocked</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+            <a target="_blank" href="badicecream/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/badicecream.jpg');" data-genre="arcade">
+                    <h2>bad ice cream</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            
+            <a target="_blank" href="badicecream2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/badicecream2.jpg');" data-genre="arcade">
+                    <h2>bad ice cream 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="badicecream3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/badicecream3.jpg');" data-genre="arcade">
+                    <h2>bad ice cream 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="adventurecapitalist/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/adventurecaptialist.jpg');" data-genre="simulation">
+                    <h2>adventure captialist</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="achievementunlocked2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/achievementunlocked2.jpg');" data-genre="puzzle">
+                    <h2>achievement unlocked 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="achievementunlocked3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/achievementunlocked3.jpg');" data-genre="puzzle">
+                    <h2>achievement unlocked 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="factoryballs/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/factoryballs.jpg');" data-genre="arcade">
+                    <h2>factory balls</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="skywire/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/skywire.jpg');" data-genre="arcade">
+                    <h2>skywire</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+            <a target="_blank" href="ducklife5/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ducklife5.jpg');" data-genre="simulation">
+                    <h2>duck life 5</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="bloxors/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bloxors.jpg');" data-genre="puzzle">
+                    <h2>bloxors</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="electricman2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/electricman2.jpg');" data-genre="aracde">
+                    <h2>electric man 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="portal2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/portal2.jpg');" data-genre="puzzle">
+                    <h2>portal 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="skywire2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/skywire2.jpg');" data-genre="arcade">
+                    <h2>skywire 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="boxingrandom/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/boxingrandom.jpg');" data-genre="arcade">
+                    <h2>boxing random</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="stickmanboost/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stickmanboost.jpg');" data-genre="platformer">
+                    <h2>stickman boost</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="badpiggies/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/badpiggies.jpg');" data-genre="arcade">
+                    <h2>bad piggies</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="swordsandsandals/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/swordsandsandals.jpg');" data-genre="arcade">
+                    <h2>swords and sandals</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="swordsandsandals2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/swordsandsandals2.jpg');" data-genre="arcade">
+                    <h2>swords and sandals 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="wordle/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/wordle.jpg');" data-genre="arcade">
+                    <h2>wordle</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="vex/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/vex.jpg');" data-genre="platformer">
+                    <h2>vex</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="vex2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/vex2.jpg');" data-genre="platformer">
+                    <h2>vex 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="vex5/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/vex5.jpg');" data-genre="platformer">
+                    <h2>vex 5</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="stack/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stack.jpg');" data-genre="arcade">
+                    <h2>stack</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="offlineparadise/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/offlineparadise.jpg');" data-genre="platformer">
+                    <h2>offline paradise</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            
+
+            
+
+
+
+
+            <a target="_blank" href="worldshardestgame2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/worldshardestgame2.jpg');" data-genre="platformer">
+                    <h2>worlds hardest game 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bubbletanks2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bubbletanks2.jpg');" data-genre="arcade">
+                    <h2>bubble tanks 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chooseyourweapon/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chooseyourweapon.jpg');" data-genre="platformer">
+                    <h2>choose your weapon</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chooseyourweapon2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chooseyourweapon2.jpg');" data-genre="platformer">
+                    <h2>choose your weapon 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chooseyourweapon3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chooseyourweapon3.jpg');" data-genre="platformer">
+                    <h2>choose your weapon 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="connect4/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/connect4.jpg');" data-genre="arcade">
+                    <h2>connect 4</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="electricbox/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/electricbox.jpg');" data-genre="puzzle">
+                    <h2>electric box</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="paperio3d/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/paperio3d.jpg');" data-genre="arcade">
+                    <h2>paper io 3d</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="snake/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/snake.jpg');" data-genre="arcade">
+                    <h2>snake</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="knifehit/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/knifehit.jpg');" data-genre="arcade">
+                    <h2>knife hit</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="cubefield/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/cubefield.jpg');" data-genre="arcade">
+                    <h2>cubefield</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="chess/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chess.jpg');" data-genre="arcade">
+                    <h2>chess</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            <a target="_blank" href="goball/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/goball.jpg');" data-genre="arcade">
+                    <h2>go ball</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="shopempire/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shopempire.jpg');" data-genre="simulation">
+                    <h2>shop empire</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="monsterbrawl/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/monsterbrawl.jpg');" data-genre="arcade">
+                    <h2>monster brawl</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="multitask/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/multitask.jpg');" data-genre="arcade">
+                    <h2>multitask</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="shift/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shift.jpg');" data-genre="platformer">
+                    <h2>shift</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="shift2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shift2.jpg');" data-genre="platformer">
+                    <h2>shift 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="shift3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shift3.jpg');" data-genre="platformer">
+                    <h2>shift 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="shift4/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shift4.jpg');" data-genre="platformer">
+                    <h2>shift 4</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            <a target="_blank" href="territorialio/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/territorialio.jpg');" data-genre="arcade">
+                    <h2>territorial io</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="1v1lol/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/1v1lol.jpg');" data-genre="arcade">
+                    <h2>1v1lol</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="ballisticchickens/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ballisticchickens.jpg');" data-genre="arcade">
+                    <h2>ballistic chickens</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="basketbrosio/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/basketbrosio.jpg');" data-genre="mobile">
+                    <h2>basketbros io</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="deathrun3d/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/deathrun3d.jpg');" data-genre="arcade">
+                    <h2>death run 3d</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="soccerrandom/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/soccerrandom.jpg');" data-genre="arcade">
+                    <h2>soccer random</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="sprinter/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/sprinter.jpg');" data-genre="arcade">
+                    <h2>sprinter</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="tron/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/tron.jpg');" data-genre="arcade">
+                    <h2>tron</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="1on1soccer/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/1on1soccer.jpg');" data-genre="arcade">
+                    <h2>1 on 1 soccer</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="badtimesimulator/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/badtimesimulator.jpg');" data-genre="simulation">
+                    <h2>bad time simulator</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="celeste/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/celeste.jpg');" data-genre="platformer">
+                    <h2>celeste</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+            <a target="_blank" href="helixjump/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/helixjump.jpg');" data-genre="mobile">
+                    <h2>helix jump</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            <a target="_blank" href="tubejumpers/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/tubejumpers.jpg');" data-genre="arcade">
+                    <h2>tube jumpers</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="volleyrandom/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/volleyrandom.jpg');" data-genre="arcade">
+                    <h2>volley random</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            <a target="_blank" href="shapeshipper/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shapeshipper.jpg');" data-genre="arcade">
+                    <h2>shapeshipper</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="slopeball/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/slopeball.jpg');" data-genre="arcade">
+                    <h2>slope ball</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="stickmangolf/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stickmangolf.jpg');" data-genre="arcade">
+                    <h2>stickman golf</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="watermelongame/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/watermelongame.jpg');" data-genre="arcade">
+                    <h2>watermelon game</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="wallsmash/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/wallsmash.jpg');" data-genre="arcade">
+                    <h2>wall smash</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+            <a target="_blank" href="grandtheftgrotto/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/grandtheftgrotto.jpg');" data-genre="arcade">
+                    <h2>grand theft grotto</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="driftmania/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/driftmania.jpg');" data-genre="arcade">
+                    <h2>drift mania</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="risehigher/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/risehigher.jpg');" data-genre="arcade">
+                    <h2>rise higher</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="pool/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/pool.jpg');" data-genre="arcade">
+                    <h2>pool</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="redball1/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/redball.jpg');" data-genre="platformer">
+                    <h2>redball</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="redballv2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/redball4vol2.jpg');" data-genre="platformer">
+                    <h2>redball 4 vol 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="redballv3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/redball4vol3.jpg');" data-genre="platformer">
+                    <h2>redball 4 vol 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <a target="_blank" href="abudathealien/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/abudathealien.jpg');" data-genre="adventure">
+                    <h2>abuda the alien</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="battlebeavers/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/battlebeavers.jpg');" data-genre="arcade">
+                    <h2>battle beavers</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="ageofwar/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ageofwar.jpg');" data-genre="arcade">
+                    <h2>age of war</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="amorphous/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/amorphous.jpg');" data-genre="amorphous">
+                    <h2>amorphous</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bubblespinner/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bubblespinner.jpg');" data-genre="arcade">
+                    <h2>bubble spinner</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="crushthecastle/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/crushthecastle.jpg');" data-genre="puzzle">
+                    <h2>crush the castle</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+            <a target="_blank" href="floodrunner2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/floodrunner2.jpg');" data-genre="platformer">
+                    <h2>flood runner 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="floodrunner3/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/floodrunner3.jpg');" data-genre="platformer">
+                    <h2>flood runner 3</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="neonrider/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/neonrider.jpg');" data-genre="arcade">
+                    <h2>neon rider</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="pandemic2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/pandemic2.jpg');" data-genre="simulation">
+                    <h2>pandemic 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="ultimateflashsonic/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ultimateflashsonic.jpg');" data-genre="platformer">
+                    <h2>ultimate flash sonic</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="zombocalypse/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/zombocalpyse.jpg');" data-genre="arcade">
+                    <h2>zombocalypse</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+            <a target="_blank" href="basketrandom/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/basketrandom.jpg');" data-genre="arcade">
+                    <h2>basket random</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="csgoclicker/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/csgoclicker.jpg');" data-genre="arcade">
+                    <h2>csgo clicker</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="doom/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/doom.jpg');" data-genre="arcade">
+                    <h2>doom</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="infinitecraft/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/infinitecraft.jpg');" data-genre="simulation">
+                    <h2>infinite craft</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="lowsadventures2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/lowsadventures2.jpg');" data-genre="adventure">
+                    <h2>lows adventures 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+            <a target="_blank" href="recoil/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/recoil.jpg');" data-genre="puzzle">
+                    <h2>recoil</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="stateio/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/stateio.jpg');" data-genre="simulation">
+                    <h2>state io</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="sudoku/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/sudoku.jpg');" data-genre="puzzle">
+                    <h2>sudoku</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+
+
+
+            <a target="_blank" href="wubzzysamazingadventure/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/wubzzysamazingadventure.jpg');" data-genre="platformer">
+                    <h2>wubzzys adventure</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="golddiggerfrvr/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/golddiggerfrvr.jpg');" data-genre="simulation">
+                    <h2>gold digger frvr</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="pickcrafter/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/pickcrafter.jpg');" data-genre="arcade">
+                    <h2>pick crafter</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="xx142-b2.exe/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/xx142b2.exe.jpg');" data-genre="arcade">
+                    <h2>xx142-b2.exe</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="canopy/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/canopy.jpg');" data-genre="platformer">
+                    <h2>canopy</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="cavechaos/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/cavechaos.jpg');" data-genre="platformer">
+                    <h2>cave chaos</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="changetype/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/changetype.jpg');" data-genre="platformer">
+                    <h2>change type</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="cheesedreams/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/cheesedreams.jpg');" data-genre="platformer">
+                    <h2>cheese dreams</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chisel/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chisel.jpg');" data-genre="puzzle">
+                    <h2>chisel</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="chisel2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/chisel2.jpg');" data-genre="puzzle">
+                    <h2>chisel 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="ditto/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/ditto.jpg');" data-genre="platformer">
+                    <h2>ditto</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="feedme/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/feedme.jpg');" data-genre="platformer">
+                    <h2>feed me</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="finalninja/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/finalninja.jpg');" data-genre="platformer">
+                    <h2>final ninja</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="frostbite/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/frostbite.jpg');" data-genre="platformer">
+                    <h2>frost bite</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="frostbite2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/frostbite2.jpg');" data-genre="platformer">
+                    <h2>frost bite 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="icebreaker/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/icebreaker.jpg');" data-genre="puzzle">
+                    <h2>icebreaker</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="mutiny/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/mutiny.jpg');" data-genre="platformer">
+                    <h2>mutiny</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="nitromemustdie/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/nitromemustdie.jpg');" data-genre="arcade">
+                    <h2>nitrome must die</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="oodlegobs/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/oodlegobs.jpg');" data-genre="platformer">
+                    <h2>oodlegobs</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="supertreadmill/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/supertreadmill.jpg');" data-genre="arcade">
+                    <h2>super treadmill</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="swindler/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/swindler.jpg');" data-genre="platformer">
+                    <h2>swindler</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="testsubjectarena/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/testsubjectarena.jpg');" data-genre="platformer">
+                    <h2>test subject arena</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="testsubjectcomplete/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/testsubjectcomplete.jpg');" data-genre="platformer">
+                    <h2>test subject complete</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="twinshot/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/twinshot.jpg');" data-genre="adventure">
+                    <h2>twin shot</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="twinshot2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/twinshot2.jpg');" data-genre="adventure">
+                    <h2>twin shot 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="3line/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/threeline.jpg');" data-genre="puzzle">
+                    <h2>three line</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bikechamp/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bikechamp.jpg');" data-genre="arcade">
+                    <h2>bike champ</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="bikechamp2/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/bikechamp2.jpg');" data-genre="arcade">
+                    <h2>bike champ 2</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="corporationinc/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/corporationinc.jpg');" data-genre="arcade">
+                    <h2>corporation inc</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="shopempirefable/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/shopempirefable.jpg');" data-genre="simulation">
+                    <h2>shop empire fable</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="papalouie/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/papalouie.jpg');" data-genre="platformer">
+                    <h2>papa louie</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+
+
+            <a target="_blank" href="steakandjake/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/steakandjake.jpg');" data-genre="platformer">
+                    <h2>steak and jake</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <a target="_blank" href="steakandjakemidnightmarch/index.html">
+                <div class="button" style="background-image: url('../images/thumbnails/steakandjakemidnightmarch.jpg');" data-genre="platformer">
+                    <h2>steak and jake midnight</h2>
+                    <span class="pin-button"><img src="/images/other/star.png" width="25px" height="25px"></span>
+                    <span class="download-button"><img src="/images/other/download.png" width="25px" height="25px"></span>
+                </div>
+            </a>
+
+            <br>
+            <br>
+            <br>
+
+            
+        </div>
+        <p> // all games playable on this website are complete copyright & property of their respective owners \\</p>
+
+        <br>
+        <script src="/storage/js/cloak.js"></script>
+        <script src="/storage/js/theme.js"></script>
+        <script src="/storage/js/cookie.js"></script>
+        <script src="/storage/js/games.js"></script>
+
+        
+
+  </body>
+</html>
